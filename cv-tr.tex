@@ -27,6 +27,8 @@
 
 % article class because we want to fully customize the page and not use a cv template
 \documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 
 %----------------------------------------------------------------------------------------
 %	FONT
@@ -78,10 +80,11 @@
 
 %CV Sections inspired by: 
 %http://stefano.italians.nl/archives/26
-\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titleformat{\section}{\Large\bfseries\raggedright}{}{0em}{}[\titlerule]
 \titlespacing{\section}{0pt}{5pt}{8pt}
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
+\emergencystretch=3em % no hyphenation, so let long Turkish words stretch the line instead of overflowing
 
 %for publications
 \usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
@@ -90,6 +93,7 @@
 \usepackage[unicode, draft=false]{hyperref}
 \definecolor{linkcolour}{rgb}{0,0.2,0.6}
 \hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\hypersetup{pdfauthor={Arda Uçar},pdftitle={Arda Uçar Özgeçmiş},pdfkeywords={Arda Ucar, ardaucar, Full-stack Developer}}
 \addbibresource{citations.bib}
 \setlength\bibitemsep{1em}
 
@@ -113,15 +117,15 @@
 
 \newenvironment{joblong}[4]
     {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} {\small\textit{/ #2 / #4} } & \hfill & #3 \\[3.5pt]
-    \end{tabularx}
+    \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} {\small\textit{/ #2 / #4} } & #3 \\[3.5pt]
+    \end{tabular*}
     \vspace{3.5pt}
     \begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=4pt,label=--]
+    \begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=3pt,label=--]
     }
-    {
-    \end{itemize}
+    {%
+    \unskip\end{itemize}
     \end{minipage}
     \vspace{-6pt}
     }
@@ -154,15 +158,14 @@
 % \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
 % \end{tabularx}
 
-\begin{tabularx}{\linewidth}{@{} C @{}}
-\Huge{Arda Uçar} \\[7.5pt]
-\href{https://github.com/ardaucar}{\raisebox{-0.05\height}\faGithub\ ardaucar} \ $|$ \ 
-\href{https://www.linkedin.com/in/arda-ucar/}{\raisebox{-0.05\height}\faLinkedin\ arda-ucar} \ $|$ \ 
-\href{https://ardaucar.com}{\raisebox{-0.05\height}\faGlobe \ ardaucar.com} \ $|$ \ 
-\href{mailto:ardaucar034@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ ardaucar034@gmail.com} \ $|$ \ 
-\href{tel:+905393879918}{\raisebox{-0.05\height}\faMobile \ +90 539 387 9918} \\
-{\small İstanbul, Türkiye 34535}
-\end{tabularx}
+{\centering
+{\Huge Arda Uçar}\\[7.5pt]
+\href{https://github.com/ardaucar}{\raisebox{-0.05\height}\faGithub\ github.com/ardaucar} \ $|$ \
+\href{https://www.linkedin.com/in/arda-ucar/}{\raisebox{-0.05\height}\faLinkedin\ linkedin.com/in/arda-ucar}\\[3pt]
+\href{https://ardaucar.com}{\raisebox{-0.05\height}\faGlobe \ ardaucar.com} \ $|$ \
+\href{mailto:ardaucar034@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ ardaucar034@gmail.com} \ $|$ \
+İstanbul, Türkiye
+\par}
 
 %----------------------------------------------------------------------------------------
 % EXPERIENCE SECTIONS
@@ -170,7 +173,7 @@
 
 %Interests/ Keywords/ Summary
 \section{Özet}
-Full-stack developer olarak; Laravel, Livewire ve modern JavaScript teknolojileriyle muhasebe, CRM ve bankacılık otomasyon sistemleri geliştirme deneyimine sahibim. ERP entegrasyonları, iş akışı otomasyonu ve finansal veri yönetimi konularında uzmanlaşarak operasyonel süreçlerin verimliliğini artıran çözümler üretiyorum. Ölçeklenebilir backend mimarileri ile birlikte Figma tasarımlarını pixel-perfect, 1’e 1 React arayüzlerine dönüştürerek kullanıcı dostu ürünler geliştirmeye odaklanıyorum.
+Muhasebe, CRM, raporlama ve bankacılık otomasyon sistemlerinde deneyimli bir full-stack yazılım geliştiriciyim. PHP, Laravel, Livewire, TypeScript, Node.js, React ve Next.js ile web uygulamaları ve REST API'ler geliştiriyorum. ERP entegrasyonları, iş akışı otomasyonu ve MySQL/MSSQL ile veri yönetiminde deneyimliyim. Figma tasarımlarını pixel-perfect React arayüzlerine dönüştürüyorum. Kendi kendimi yetiştirdim, her gün Claude ile yapay zekâ destekli çalışıyorum.
 
 
 %----------------------------------------------------------------------------------------
@@ -178,23 +181,18 @@ Full-stack developer olarak; Laravel, Livewire ve modern JavaScript teknolojiler
 %----------------------------------------------------------------------------------------
 \section{İş Deneyimi}
 
-\begin{joblong}{Self-Employed}{Freelance Fullstack Developer}{Oca 2020 - Günümüz}{İstanbul, Türkiye}
-\item Next.js, React ve PHP kullanarak müşterilerin operasyonlarını otomatikleştiren ve dijital satışlarını artıran full-stack uygulamalar geliştirdim.
-\item Müşteriler için yönetim panelleri ve Java tabanlı otomasyon araçları geliştirerek idari görünürlüğü artırdım ve tekrarlayan işlemleri azalttım.
-\item Figma tasarımlarını pixel-perfect, 1’e 1 responsive React bileşenlerine dönüştürerek üretim ortamına taşıdım.
+\begin{joblong}{Freelance}{Full-stack Web ve Yazılım Geliştirici}{Oca 2020 - Günümüz}{Uzaktan}
+\item Müşteriler için Next.js, React ve PHP ile web siteleri, web uygulamaları ve yönetim panelleri geliştirerek online satış yapmalarına yardımcı oldum.
+\item Figma tasarımlarını canlıda kullanılan responsive React arayüzlerine dönüştürdüm.
+\item Oyun sunucuları için kendi mağaza ve web yönetim platformum Vima'yı, satın alımları oyun içinde teslim eden Java eklentileriyle birlikte geliştirdim.
 \end{joblong}
 
-\begin{joblong}{Bankentegre}{Yazılım ve İş Geliştirme Uzmanı}{Ağu 2024 - Haz 2025}{İstanbul, Türkiye}
-\item LOGO ERP ile entegre çalışan C\# tabanlı bankacılık otomasyon uygulaması geliştirdim ve bakımını yaptım; manuel bankacılık işlemlerini azaltarak finansal veri işleme güvenilirliğini arttırdım.
-\vspace{-2pt}
-\end{joblong}
-
-\begin{joblong}{DBA Danışmanlık ve Teknoloji}{Yazılım Uzmanı}{Tem 2024 - Haz 2025}{İstanbul, Türkiye}
+\begin{joblong}{DBA Danışmanlık ve Teknoloji}{Yazılım Uzmanı}{Tem 2024 - Haz 2025}{Uzaktan}
 \item Laravel \& Livewire ile bağımsız bir muhasebe platformu tasarladım ve geliştirdim; finansal iş akışlarını iyileştirdim ve otomatik fiş/raporlama modülleri ile manuel işlemleri azalttım.
 \item LOGO ERP ile entegre çalışan modüler raporlama sistemi geliştirdim; gerçek zamanlı finansal görünürlük sağlayarak iç raporlama süreçlerini önemli ölçüde hızlandırdım.
 \item Laravel \& Livewire tabanlı güvenli, rol bazlı bir CRM platformu oluşturdum; müşteri iş akışlarını düzenledim ve departmanlar arası koordinasyonu güçlendirdim.
+\item LOGO ERP ile entegre C\# tabanlı bankacılık otomasyon ürünü Bankentegre üzerinde çalıştım ve bakımını yaptım; manuel işlemleri azalttım ve finansal veri güvenilirliğini artırdım.
 \end{joblong}
-\vspace{-8pt}
 
 %----------------------------------------------------------------------------------------
 %	EDUCATION
@@ -215,15 +213,16 @@ Full-stack developer olarak; Laravel, Livewire ve modern JavaScript teknolojiler
 %----------------------------------------------------------------------------------------
 %	SKILLS
 %----------------------------------------------------------------------------------------
-\section{Sertifikalar \& Yetenekler}
+\section{Yetenekler}
 
 \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=2.5pt,label=\textbullet]
-    \item \textbf{Sertifika}: Logo Sistem Uzmanı Sertifikası (Logo Akademi)
-    \item \textbf{Programlama \& Framework'ler}: PHP, JavaScript, Laravel, Livewire, Next.js, React
-    \item \textbf{Backend}: Java, C\#, REST API'ler, Kimlik Doğrulama, ERP/LOGO Entegrasyonları, OOP, MVC
-    \item \textbf{Veritabanları}: MySQL, MSSQL, SQL Sorgu Optimizasyonu, Firebase
-    \item \textbf{Araçlar \& DevOps}: Git, Docker, Linux (Debian), Postman, WordPress, Figma
-    \item \textbf{Frontend}: Tailwind, Bootstrap, HTML5, CSS3
+    \item \textbf{Programlama Dilleri}: PHP, JavaScript, TypeScript, Python, Java, C\#
+    \item \textbf{Frontend}: React, Next.js, Tailwind CSS, Bootstrap, HTML5, CSS3
+    \item \textbf{Backend}: Node.js, Laravel, Livewire, REST API'ler, ERP/LOGO Entegrasyonları
+    \item \textbf{Veritabanları}: MySQL, PostgreSQL, MSSQL, SQL Sorgu Optimizasyonu
+    \item \textbf{Araçlar \& DevOps}: Git, Docker, AWS, Linux (Debian), WordPress, Figma, Unity
+    \item \textbf{Diğer}: OOP, MVC, Test (birim, e2e), Oyun Geliştirme
+    \item \textbf{Yapay Zekâ Araçları}: Claude, Cursor, Codex, Antigravity, DeepSeek
     \item \textbf{Diller}: Türkçe (Ana Dil), İngilizce (B2 – Profesyonel Çalışma Düzeyi)
 \end{itemize}
 

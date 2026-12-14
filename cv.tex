@@ -27,6 +27,8 @@
 
 % article class because we want to fully customize the page and not use a cv template
 \documentclass[a4paper,12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 
 %----------------------------------------------------------------------------------------
 %	FONT
@@ -78,10 +80,11 @@
 
 %CV Sections inspired by: 
 %http://stefano.italians.nl/archives/26
-\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
+\titleformat{\section}{\Large\bfseries\raggedright}{}{0em}{}[\titlerule]
 \titlespacing{\section}{0pt}{5pt}{8pt}
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
+\emergencystretch=3em % no hyphenation, so let long words stretch the line instead of overflowing
 
 %for publications
 \usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
@@ -90,6 +93,7 @@
 \usepackage[unicode, draft=false]{hyperref}
 \definecolor{linkcolour}{rgb}{0,0.2,0.6}
 \hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
+\hypersetup{pdfauthor={Arda Uçar},pdftitle={Arda Uçar CV},pdfkeywords={Arda Ucar, ardaucar, Full-stack Developer}}
 \addbibresource{citations.bib}
 \setlength\bibitemsep{1em}
 
@@ -113,15 +117,15 @@
 
 \newenvironment{joblong}[4]
     {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} {\small\textit{/ #2 / #4} } & \hfill & #3 \\[3.5pt]
-    \end{tabularx}
+    \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} {\small\textit{/ #2 / #4} } & #3 \\[3.5pt]
+    \end{tabular*}
     \vspace{3.5pt}
     \begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=4pt,label=--]
+    \begin{itemize}[nosep,after=\strut, leftmargin=1.5em, itemsep=3pt,label=--]
     }
-    {
-    \end{itemize}
+    {%
+    \unskip\end{itemize}
     \end{minipage}
     \vspace{-6pt}
     }
@@ -154,15 +158,14 @@
 % \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
 % \end{tabularx}
 
-\begin{tabularx}{\linewidth}{@{} C @{}}
-\Huge{Arda Ucar} \\[7.5pt]
-\href{https://github.com/ardaucar}{\raisebox{-0.05\height}\faGithub\ ardaucar} \ $|$ \ 
-\href{https://www.linkedin.com/in/arda-ucar/}{\raisebox{-0.05\height}\faLinkedin\ arda-ucar} \ $|$ \ 
-\href{https://ardaucar.com}{\raisebox{-0.05\height}\faGlobe \ ardaucar.com} \ $|$ \ 
-\href{mailto:ardaucar034@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ ardaucar034@gmail.com} \ $|$ \ 
-\href{tel:+905393879918}{\raisebox{-0.05\height}\faMobile \ +90 539 387 9918} \\
-{\small Istanbul, Turkey 34535}
-\end{tabularx}
+{\centering
+{\Huge Arda Uçar}\\[7.5pt]
+\href{https://github.com/ardaucar}{\raisebox{-0.05\height}\faGithub\ github.com/ardaucar} \ $|$ \
+\href{https://www.linkedin.com/in/arda-ucar/}{\raisebox{-0.05\height}\faLinkedin\ linkedin.com/in/arda-ucar}\\[3pt]
+\href{https://ardaucar.com}{\raisebox{-0.05\height}\faGlobe \ ardaucar.com} \ $|$ \
+\href{mailto:ardaucar034@gmail.com}{\raisebox{-0.05\height}\faEnvelope \ ardaucar034@gmail.com} \ $|$ \
+Istanbul, Turkey
+\par}
 
 %----------------------------------------------------------------------------------------
 % EXPERIENCE SECTIONS
@@ -170,30 +173,25 @@
 
 %Interests/ Keywords/ Summary
 \section{Summary}
-Full-stack developer with hands-on experience building production-grade accounting, CRM, and banking automation systems using Laravel, Livewire, and modern JavaScript frameworks. Specialized in ERP integrations, workflow automation, and data-driven financial platforms that reduce operational overhead. Strong focus on scalable backend architectures and transforming Figma designs into pixel-perfect, production ready React interfaces while delivering reliable, business-oriented software solutions.
+Full-stack software developer with hands-on experience in accounting, CRM, reporting, and banking automation systems. Builds web applications and REST APIs using PHP, Laravel, Livewire, TypeScript, Node.js, React, and Next.js. Experienced in ERP integrations, workflow automation, and data management with MySQL/MSSQL. Strong focus on transforming Figma designs into pixel-perfect React interfaces. Self-taught, using Claude daily for AI-assisted development.
 
 %----------------------------------------------------------------------------------------
 %	WORK EXPERIENCE
 %----------------------------------------------------------------------------------------
 \section{Work Experience}
 
-\begin{joblong}{Self-Employed}{Freelance Fullstack Developer}{Jan 2020 - Present}{Istanbul, Turkey}
-\item Delivered full-stack applications using Next, React, and PHP, helping clients automate operations and improve digital sales through e-commerce and product platforms.
-\item Built web management systems and Java-based automation tools, improving administrative visibility and reducing repetitive operational tasks for clients.
-\item Designed pixel-perfect user interfaces in Figma and translated them 1:1 into responsive React components used in production.
+\begin{joblong}{Freelance}{Full-stack Web and Software Developer}{Jan 2020 - Present}{Remote}
+\item Delivered websites, web applications, and admin panels for clients using Next.js, React, and PHP, helping them sell online.
+\item Translated Figma designs into responsive React interfaces used in production.
+\item Built Vima, my own store and web management platform for game servers, with Java plugins that deliver purchases in game.
 \end{joblong}
 
-\begin{joblong}{Bankentegre}{Software and Business Development}{Aug 2024 - Jun 2025}{Istanbul, Turkey}
-\item Developed and maintained a C\#-based automated banking application integrated with LOGO ERP, reducing manual banking operations and increasing reliability in financial data processing.
-\vspace{-2pt}
-\end{joblong}
-
-\begin{joblong}{DBA Danışmanlık ve Teknoloji}{Software Developer}{Jul 2024 - Jun 2025}{Istanbul, Turkey}
-\item Designed and built a standalone accounting platform with Laravel \& Livewire, improving financial workflows and reducing manual accounting operations through automated voucher and reporting modules.
+\begin{joblong}{DBA Danışmanlık ve Teknoloji}{Software Developer}{Jul 2024 - Jun 2025}{Remote}
+\item Designed and built a standalone accounting platform with Laravel \& Livewire, improving financial workflows and reducing manual work through automated voucher and reporting modules.
 \item Developed a modular reporting system integrated with LOGO ERP, enabling real-time financial insights and significantly speeding up internal reporting processes.
-\item Built a secure, role-based internal CRM platform with Laravel \& Livewire, streamlining customer workflows and improving cross-department coordination.
+\item Built a secure, role-based CRM platform with Laravel \& Livewire, streamlining customer workflows and improving cross-department coordination.
+\item Worked on and maintained Bankentegre, a C\#-based banking automation product integrated with LOGO ERP, reducing manual operations and increasing the reliability of financial data.
 \end{joblong}
-\vspace{-8pt}
 
 %----------------------------------------------------------------------------------------
 %	EDUCATION
@@ -214,15 +212,16 @@ Full-stack developer with hands-on experience building production-grade accounti
 %----------------------------------------------------------------------------------------
 %	SKILLS
 %----------------------------------------------------------------------------------------
-\section{Certificates \& Skills}
+\section{Skills}
 
 \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=2.5pt,label=\textbullet]
-    \item \textbf{Certificate}: Logo System Expert Certificate (Logo Academy)
-    \item \textbf{Programming \& Frameworks}: PHP, JavaScript, Laravel, Livewire, Next.js, React
-    \item \textbf{Backend}: Java, C\#, REST APIs, Authentication, ERP/LOGO Integrations, OOP, MVC
-    \item \textbf{Databases}: MySQL, MSSQL, SQL Query Optimization, Firebase
-    \item \textbf{Tools \& DevOps}: Git, Docker, Linux (Debian), Postman, WordPress, Figma
-    \item \textbf{Frontend}: Tailwind, Bootstrap, HTML5, CSS3
+    \item \textbf{Programming Languages}: PHP, JavaScript, TypeScript, Python, Java, C\#
+    \item \textbf{Frontend}: React, Next.js, Tailwind CSS, Bootstrap, HTML5, CSS3
+    \item \textbf{Backend}: Node.js, Laravel, Livewire, REST APIs, ERP/LOGO Integrations
+    \item \textbf{Databases}: MySQL, PostgreSQL, MSSQL, SQL Query Optimization
+    \item \textbf{Tools \& DevOps}: Git, Docker, AWS, Linux (Debian), WordPress, Figma, Unity
+    \item \textbf{Other}: OOP, MVC, Testing (unit, e2e), Game Development
+    \item \textbf{AI Tools}: Claude, Cursor, Codex, Antigravity, DeepSeek
     \item \textbf{Languages}: Native Turkish, English (B2 – Professional Working Proficiency)
 \end{itemize}
 
